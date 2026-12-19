@@ -114,7 +114,7 @@ of this is:
 
 =cut
 
-use Params::Util ();
+use Params::SomeUtil ();
 use Sub::Exporter -setup => {
   exports => {
     stringf => sub {
@@ -379,7 +379,7 @@ sub require_named_input {
   my ($self, $args) = @_;
 
   Carp::croak("routine must be called with exactly one hashref arg")
-    if @$args != 1 or ! Params::Util::_HASHLIKE($args->[0]);
+    if @$args != 1 or ! Params::SomeUtil::_HASHLIKE($args->[0]);
 
   return $args->[0];
 }
@@ -397,7 +397,7 @@ sub require_arrayref_input {
   my ($self, $args) = @_;
 
   Carp::croak("routine must be called with exactly one arrayref arg")
-    if @$args != 1 or ! Params::Util::_ARRAYLIKE($args->[0]);
+    if @$args != 1 or ! Params::SomeUtil::_ARRAYLIKE($args->[0]);
 
   return $args->[0];
 }
